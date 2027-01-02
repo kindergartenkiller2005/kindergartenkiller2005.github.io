@@ -981,6 +981,8 @@ GMT+8, <span id="dyn_time"></span><script>
     @keyframes passShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
     .pass-error{color:#e74c3c;font-size:14px;margin-top:10px;height:20px;visibility:hidden;}
     .pass-error.show{visibility:visible;}
+    .pass-hint{color:#888;font-size:14px;margin-top:4px;visibility:hidden;}
+    .pass-hint.show{visibility:visible;}
   `;
   document.head.appendChild(style);
 
@@ -992,15 +994,18 @@ GMT+8, <span id="dyn_time"></span><script>
       '<div class="pass-label">幼稚园杀手「51555嘻哈之城」档案馆里充斥大量不良内容<br>不值得也不应该大范围传播 对幼稚园杀手的影响也不好<br>所以本人决定限制档案馆浏览量<br>请输入暗号以访问</div>' +
       '<input type="text" id="passInput" placeholder="请输入…" autocomplete="off" />' +
       '<div class="pass-error" id="passError">暗号不正确，请再试一次</div>' +
+      '<div class="pass-hint" id="passHint">💡提示：仔细审题</div>' +
     '</div>';
   document.body.appendChild(overlay);
 
   var input = document.getElementById('passInput');
   var error = document.getElementById('passError');
+  var hint  = document.getElementById('passHint');
   var CORRECT = '暗号';
 
   input.addEventListener('input', function () {
     error.classList.remove('show');
+    hint.classList.remove('show');
     if (input.value.trim() === CORRECT) {
       overlay.classList.add('hidden');
     }
@@ -1012,6 +1017,7 @@ GMT+8, <span id="dyn_time"></span><script>
         overlay.classList.add('hidden');
       } else {
         error.classList.add('show');
+        hint.classList.add('show');
         input.classList.add('shake');
         setTimeout(function () { input.classList.remove('shake'); }, 300);
       }
