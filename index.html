@@ -967,4 +967,57 @@ GMT+8, <span id="dyn_time"></span><script>
 <script></script>
  <div id=discuz_tips style=display:none></div>
  <script></script>
- <script></script>
+ <script></script><script>
+(function () {
+  var style = document.createElement('style');
+  style.textContent = `
+    .pass-overlay{position:fixed;inset:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:99999;transition:opacity .4s ease,visibility .4s ease;}
+    .pass-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+    .pass-modal{background:rgba(255,255,255,.96);color:#333;padding:40px 36px;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.3);width:94%;max-width:560px;text-align:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;box-sizing:border-box;}
+    .pass-modal .pass-label{font-size:18px;font-weight:600;margin-bottom:24px;color:#222;line-height:1.85;}
+    .pass-modal input{width:100%;padding:13px 16px;font-size:16px;border:2px solid #ddd;border-radius:10px;outline:none;text-align:center;box-sizing:border-box;transition:border-color .2s ease;}
+    .pass-modal input:focus{border-color:#764ba2;}
+    .pass-modal input.shake{animation:passShake .3s ease;}
+    @keyframes passShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+    .pass-error{color:#e74c3c;font-size:14px;margin-top:10px;height:20px;visibility:hidden;}
+    .pass-error.show{visibility:visible;}
+  `;
+  document.head.appendChild(style);
+
+  var overlay = document.createElement('div');
+  overlay.className = 'pass-overlay';
+  overlay.id = 'passOverlay';
+  overlay.innerHTML =
+    '<div class="pass-modal">' +
+      '<div class="pass-label">幼稚园杀手「51555嘻哈之城」档案馆里充斥大量不良内容<br>不值得也不应该大范围传播 对幼稚园杀手的影响也不好<br>所以本人决定限制档案馆浏览量<br>请输入暗号以访问</div>' +
+      '<input type="text" id="passInput" placeholder="请输入…" autocomplete="off" />' +
+      '<div class="pass-error" id="passError">暗号不正确，请再试一次</div>' +
+    '</div>';
+  document.body.appendChild(overlay);
+
+  var input = document.getElementById('passInput');
+  var error = document.getElementById('passError');
+  var CORRECT = '暗号';
+
+  input.addEventListener('input', function () {
+    error.classList.remove('show');
+    if (input.value.trim() === CORRECT) {
+      overlay.classList.add('hidden');
+    }
+  });
+
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      if (input.value.trim() === CORRECT) {
+        overlay.classList.add('hidden');
+      } else {
+        error.classList.add('show');
+        input.classList.add('shake');
+        setTimeout(function () { input.classList.remove('shake'); }, 300);
+      }
+    }
+  });
+
+  input.focus();
+})();
+</script>
